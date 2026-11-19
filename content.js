@@ -5,24 +5,19 @@ window.READING_CLUB = {
   "description": "Every two weeks, read a little deeper.",
   "demo": false,
   "next": {
-    "date": "2026-11-19",
-    "title": "Agent Design — Towards More Autonomous Agents",
+    "date": "2026-12-03",
+    "title": "To be announced",
     "speaker": "Shuai Wang",
     "durationMinutes": 60,
-    "time": "19 November 2026 17:00 Copenhagen time",
+    "time": "3 December 2026 17:00 Copenhagen time",
     "location": "",
-    "summary": "How do we build more autonomous and proactive agents?\nExplore Super-agent design with the DeepSeek Harness team's recent article.\nTheir open-source prototype has attracted nearly 20K GitHub stars (6 November 2026).",
-    "readingLabel": "Read the English docs",
-    "readingUrl": "https://github.com/deepseek-ai/dsh-superagent-prototype/tree/main/docs",
-    "references": [
-      {
-        "title": "GitHub: dsh-superagent-prototype",
-        "url": "https://github.com/deepseek-ai/dsh-superagent-prototype"
-      }
-    ],
+    "summary": "Our next topic and reading materials will be announced soon.\nSave the date and suggest a topic in the discussion.",
+    "readingLabel": "Reading material",
+    "readingUrl": "",
+    "references": [],
     "slides": "",
     "pdf": "",
-    "discussionIssue": 8
+    "discussionIssue": 9
   },
   "archive": [
     {
@@ -105,6 +100,25 @@ window.READING_CLUB = {
       "slides": "",
       "pdf": "slides/ShuaiWang-DTU-1105.pdf",
       "discussionIssue": 7
+    },
+    {
+      "date": "2026-11-19",
+      "title": "Agent Design — Towards More Autonomous Agents",
+      "speaker": "Shuai Wang",
+      "time": "19 November 2026 17:00 Copenhagen time",
+      "location": "",
+      "summary": "",
+      "readingLabel": "Read the English docs",
+      "readingUrl": "https://github.com/deepseek-ai/dsh-superagent-prototype/tree/main/docs",
+      "references": [
+        {
+          "title": "GitHub: dsh-superagent-prototype",
+          "url": "https://github.com/deepseek-ai/dsh-superagent-prototype"
+        }
+      ],
+      "slides": "",
+      "pdf": "slides/ShuaiWang-DTU-1119.pdf",
+      "discussionIssue": 8
     }
   ],
   "discussionRepo": "Wangshuaiia/reading-club",
