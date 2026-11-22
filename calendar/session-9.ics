@@ -5,15 +5,17 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:session-9@wangshuaiia.github.io
-DTSTAMP:20261119T174641Z
+DTSTAMP:20261122T172826Z
 DTSTART:20261203T160000Z
 DTEND:20261203T170000Z
-SUMMARY:AI Frontier Reading Club: To be announced
-DESCRIPTION:AI Frontier Reading Club\nTo be announced\nWhen: 3 December 202
- 6 17:00 Copenhagen time\nPresenter: Shuai Wang\nJoin Zoom: https://dtudk.z
- oom.us/j/64067537122?pwd=LUdQiLjUo6qZZYHoExCiX7JU99CZRa.1\nWebsite: https:
- //wangshuaiia.github.io/reading-club/\nCalendar slot: 60 minutes. Check yo
- ur calendar notification settings after saving.
+SUMMARY:AI Frontier Reading Club: Why Do LLMs Get Lost in Multi-Turn Conver
+ sations?
+DESCRIPTION:AI Frontier Reading Club\nWhy Do LLMs Get Lost in Multi-Turn Co
+ nversations?\nWhen: 3 December 2026 17:00 Copenhagen time\nPresenter: Shua
+ i Wang\nJoin Zoom: https://dtudk.zoom.us/j/64067537122?pwd=LUdQiLjUo6qZZYH
+ oExCiX7JU99CZRa.1\nReading: https://arxiv.org/abs/2505.06120\nWebsite: htt
+ ps://wangshuaiia.github.io/reading-club/\nCalendar slot: 60 minutes. Check
+  your calendar notification settings after saving.
 LOCATION:https://dtudk.zoom.us/j/64067537122?pwd=LUdQiLjUo6qZZYHoExCiX7JU99
  CZRa.1
 URL:https://wangshuaiia.github.io/reading-club/
