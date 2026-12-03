@@ -162,3 +162,6 @@ The workflow reconciles schedules when `content.js` changes and twice daily. It 
 
 
 Before publishing a new or rescheduled session, update `next.durationMinutes` (currently 60), then run `node scripts/build-calendar.mjs`. Commit the generated `calendar/session-<issue>.ics` together with `content.js`. Keep older session files: links in previously sent emails must continue to work. The workflow checks that the current .ics matches the event before scheduling mail. Imported calendar events are saved copies; attendees should review later changes on the website and update their saved event as needed.
+
+
+For a browser-based presentation, set the session `slides` URL, `slidesLabel` to `View presentation ↗`, and `slidesDownload` to `false`. File-based slides retain the download behavior. The 3 December session uses the published `slides/llms-get-lost` web presentation.

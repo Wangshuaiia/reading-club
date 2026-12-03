@@ -5,19 +5,19 @@ window.READING_CLUB = {
   "description": "Every two weeks, read a little deeper.",
   "demo": false,
   "next": {
-    "date": "2026-12-03",
-    "title": "Why Do LLMs Get Lost in Multi-Turn Conversations?",
+    "date": "2026-12-17",
+    "title": "Skills in Practice: Applications and Examples",
     "speaker": "Shuai Wang",
     "durationMinutes": 60,
-    "time": "3 December 2026 17:00 Copenhagen time",
+    "time": "17 December 2026 17:00 Copenhagen time",
     "location": "",
-    "summary": "Reading Club | ICLR 2026 Outstanding Paper\n\n• 39% Performance Drop: An average decline across six generation tasks when moving from single-turn to multi-turn conversations.\n• Why It Happens: Premature assumptions, accumulated errors, and unreliable responses.\n• How to Improve: Exploring better context management and strategies for more reliable AI agents.",
-    "readingLabel": "Read the paper",
-    "readingUrl": "https://arxiv.org/abs/2505.06120",
+    "summary": "Explore practical applications of skills across different tasks.\nWe'll share examples and discuss how to put skills to work.",
+    "readingLabel": "Reading material",
+    "readingUrl": "",
     "references": [],
     "slides": "",
     "pdf": "",
-    "discussionIssue": 9
+    "discussionIssue": 10
   },
   "archive": [
     {
@@ -119,6 +119,22 @@ window.READING_CLUB = {
       "slides": "",
       "pdf": "slides/ShuaiWang-DTU-1119.pdf",
       "discussionIssue": 8
+    },
+    {
+      "date": "2026-12-03",
+      "title": "Why Do LLMs Get Lost in Multi-Turn Conversations?",
+      "speaker": "Shuai Wang",
+      "time": "3 December 2026 17:00 Copenhagen time",
+      "location": "",
+      "summary": "",
+      "readingLabel": "Read the paper",
+      "readingUrl": "https://arxiv.org/abs/2505.06120",
+      "references": [],
+      "slides": "https://wangshuaiia.github.io/reading-club/slides/llms-get-lost",
+      "pdf": "",
+      "discussionIssue": 9,
+      "slidesLabel": "View presentation ↗",
+      "slidesDownload": false
     }
   ],
   "discussionRepo": "Wangshuaiia/reading-club",

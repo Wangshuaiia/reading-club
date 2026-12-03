@@ -1,0 +1,30 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//AI Frontier Reading Club//Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:session-10@wangshuaiia.github.io
+DTSTAMP:20261203T170024Z
+DTSTART:20261217T160000Z
+DTEND:20261217T170000Z
+SUMMARY:AI Frontier Reading Club: Skills in Practice: Applications and Exam
+ ples
+DESCRIPTION:AI Frontier Reading Club\nSkills in Practice: Applications and 
+ Examples\nWhen: 17 December 2026 17:00 Copenhagen time\nPresenter: Shuai W
+ ang\nJoin Zoom: https://dtudk.zoom.us/j/64067537122?pwd=LUdQiLjUo6qZZYHoEx
+ CiX7JU99CZRa.1\nWebsite: https://wangshuaiia.github.io/reading-club/\nCale
+ ndar slot: 60 minutes. Check your calendar notification settings after sav
+ ing.
+LOCATION:https://dtudk.zoom.us/j/64067537122?pwd=LUdQiLjUo6qZZYHoExCiX7JU99
+ CZRa.1
+URL:https://wangshuaiia.github.io/reading-club/
+STATUS:CONFIRMED
+TRANSP:OPAQUE
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT30M
+DESCRIPTION:AI Frontier Reading Club starts in 30 minutes
+END:VALARM
+END:VEVENT
+END:VCALENDAR

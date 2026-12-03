@@ -37,7 +37,7 @@
   };
   const addLinks = (container, session) => {
     container.replaceChildren();
-    const choices = [["readingUrl", session.readingLabel || "Reading material", false], ["slides", "Download slides", true], ["pdf", "View PDF ↗", false]];
+    const choices = [["readingUrl", session.readingLabel || "Reading material", false], ["slides", session.slidesLabel || "Download slides", session.slidesDownload !== false], ["pdf", "View PDF ↗", false]];
     for (const [key, label, download] of choices) {
       const url = safeUrl(session[key]);
       if (!url) continue;
