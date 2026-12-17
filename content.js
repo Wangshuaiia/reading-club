@@ -152,6 +152,24 @@ window.READING_CLUB = {
     "paused": true,
     "title": "Reading Club on Pause",
     "message": "The 17 December 2026 session was our last before a temporary pause.\nOur presenter, Shuai Wang, is moving to the Australian National University (ANU) as a Research Fellow. Due to the time difference, future sessions are paused until further notice.\nWe will announce when sessions resume. Thank you for reading with us!",
-    "lastSlides": "https://wangshuaiia.github.io/reading-club/slides/skills-in-practice/"
+    "lastSlides": "https://wangshuaiia.github.io/reading-club/slides/skills-in-practice/",
+    "finalSession": {
+      "date": "2026-12-17",
+      "title": "Skills in Practice: Applications and Examples",
+      "speaker": "Shuai Wang",
+      "time": "17 December 2026 17:00 Copenhagen time",
+      "location": "",
+      "summary": "Final session before a temporary pause.\nShuai Wang is moving to the Australian National University (ANU) as a Research Fellow. Due to the time difference, future sessions will be paused until further notice.\nWe will announce when sessions resume. Thank you for reading with us!",
+      "readingLabel": "Reading material",
+      "readingUrl": "",
+      "references": [],
+      "slides": "https://wangshuaiia.github.io/reading-club/slides/skills-in-practice/",
+      "pdf": "",
+      "discussionIssue": 10,
+      "slidesLabel": "View presentation ↗",
+      "slidesDownload": false,
+      "durationMinutes": 60
+    },
+    "pauseAfter": "2026-12-17T17:00:00Z"
   }
 };

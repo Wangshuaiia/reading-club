@@ -53,12 +53,24 @@
   document.querySelectorAll("[data-club-name]").forEach((el) => { el.textContent = club.name || "Reading Club"; });
   $("club-description").textContent = club.description || "Read and discuss together every two weeks.";
   $("demo-note").hidden = !club.demo;
-  const paused = club.status?.paused === true;
+  const {paused, next: nextSession, isFinal} = window.getReadingClubState(club);
   document.body.classList.toggle("club-paused", paused);
-  if (club.next && !paused) {
+  if (nextSession && !paused) {
     const cadence = $("club-cadence");
     if (cadence) cadence.textContent = "Every other Thursday";
-    const next = club.next;
+    const next = nextSession;
+    if (isFinal) {
+      $("next-heading").textContent = "Final session before a pause";
+      const finalEyebrow = $("next").querySelector(".eyebrow");
+      if (finalEyebrow) finalEyebrow.textContent = "FINAL SESSION";
+      $("join-heading").textContent = "Join the final session";
+      if (cadence) cadence.textContent = "Final session";
+      const navLink = document.querySelector('nav a[href="#next"]');
+      if (navLink) navLink.textContent = "Final session";
+      const introLink = document.querySelector(".intro .text-link");
+      if (introLink) introLink.textContent = "See our final session ↗";
+    }
+
     document.querySelectorAll("[data-next-time]").forEach((el) => { el.textContent = next.time || dateLabel(next.date); });
     const date = parseDate(next.date);
     $("next-date").textContent = dateLabel(next.date);

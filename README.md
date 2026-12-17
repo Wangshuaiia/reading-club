@@ -169,6 +169,8 @@ For a browser-based presentation, set the session `slides` URL, `slidesLabel` to
 
 ## Temporary pause after 17 December 2026
 
-The last session is archived with its web presentation. `status.paused` is `true`, `next` is `null`, and `reminders.enabled` is `false`. The homepage announces the pause while Shuai Wang moves to ANU as a Research Fellow. Live meeting links, new event calendar links, and subscription entry are hidden; archived slides and discussions remain available. No resume date is scheduled.
+The last session is archived with its web presentation. `status.paused` is `true`, `next` is `null`, and `reminders.enabled` is `false`. The homepage announces the pause while Shuai Wang moves to ANU as a Research Fellow. The final session remains joinable until 18:00 Copenhagen time on 17 December (`status.pauseAfter`); afterwards meeting and new event calendar links are hidden. The subscription entry is hidden immediately; archived slides and discussions remain available. No resume date is scheduled.
 
 To resume: set `status.paused` to `false`, add the new session to `next`, update the HTML fallback date and cache versions, generate and commit the new calendar file, then enable reminders. Keep the existing Buttondown username and secret. Check the workflow and website before announcing a date.
+
+`club-state.js` controls the final-session-to-pause transition on page load. `status.finalSession` preserves the final session details without creating a future event or enabling email. Refresh the page after the cutoff to see the pause announcement.

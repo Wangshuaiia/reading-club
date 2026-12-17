@@ -10,9 +10,10 @@
     if (text != null) node.textContent = text;
     return node;
   };
+  const currentSession = window.getReadingClubState(club).next;
   const repoUrl = `https://github.com/${club.discussionRepo}`;
   const seen = new Set();
-  const entries = [club.next, ...[...club.archive].sort((a, b) => (b.date || "").localeCompare(a.date || ""))]
+  const entries = [currentSession, ...[...club.archive].sort((a, b) => (b.date || "").localeCompare(a.date || ""))]
     .filter((session) => {
       if (!session || !Number.isSafeInteger(session.discussionIssue) || session.discussionIssue < 1 || seen.has(session.discussionIssue)) return false;
       seen.add(session.discussionIssue);
@@ -36,7 +37,7 @@
     link.href = `#discussion-${session.discussionIssue}`;
     target.append(link);
   };
-  addSessionEntry(club.next, $("next-links"), "Ask a question / suggest a topic");
+  addSessionEntry(currentSession, $("next-links"), "Ask a question / suggest a topic");
   // Archive cards are rendered by app.js, including after a search.
   const addArchiveEntries = () => {
     const cards = $("archive-list").children;
@@ -66,7 +67,7 @@
     const session = entries.find((item) => item.discussionIssue === selectedIssue);
     select.value = String(selectedIssue);
     $("discussion-title").textContent = session.title;
-    $("discussion-context").textContent = session === club.next
+    $("discussion-context").textContent = session === currentSession
       ? "Before we meet: leave questions, reading notes, or topics you would like us to cover."
       : "After the session: share takeaways, feedback, or follow-up questions. An optional 1–5 rating is welcome.";
     $("discussion-post").href = `${repoUrl}/issues/${selectedIssue}#new_comment_field`;

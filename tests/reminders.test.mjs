@@ -221,3 +221,15 @@ test('club pause overrides an enabled reminder config and withdraws pending send
   assert.equal(p.emails[0].status,'draft');
   assert.equal(p.calls.some(call=>call.method==='POST'),false);
 });
+
+
+test('the last session remains joinable until the exact pause cutoff without scheduling future mail',async()=>{
+  const source=await readFile(new URL('../club-state.js',import.meta.url),'utf8');
+  const sandbox={window:{}};vm.runInNewContext(source,sandbox);
+  const c={next:null,reminders:{enabled:false},status:{paused:true,pauseAfter:'2026-12-17T17:00:00Z',finalSession:{date:'2026-12-17',title:'Skills'}}};
+  const before=sandbox.window.getReadingClubState(c,Date.parse('2026-12-17T16:59:59Z'));
+  assert.equal(before.paused,false);assert.equal(before.isFinal,true);assert.equal(before.next.title,'Skills');
+  const after=sandbox.window.getReadingClubState(c,Date.parse('2026-12-17T17:00:00Z'));
+  assert.equal(after.paused,true);assert.equal(after.next,null);assert.equal(after.isFinal,false);
+  c.status.pauseAfter='invalid';assert.equal(sandbox.window.getReadingClubState(c).paused,true);
+});
