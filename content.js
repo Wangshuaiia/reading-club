@@ -4,21 +4,7 @@ window.READING_CLUB = {
   "name": "Reading Club",
   "description": "Every two weeks, read a little deeper.",
   "demo": false,
-  "next": {
-    "date": "2026-12-17",
-    "title": "Skills in Practice: Applications and Examples",
-    "speaker": "Shuai Wang",
-    "durationMinutes": 60,
-    "time": "17 December 2026 17:00 Copenhagen time",
-    "location": "",
-    "summary": "Explore practical applications of skills across different tasks.\nWe'll share examples and discuss how to put skills to work.",
-    "readingLabel": "Reading material",
-    "readingUrl": "",
-    "references": [],
-    "slides": "",
-    "pdf": "",
-    "discussionIssue": 10
-  },
+  "next": null,
   "archive": [
     {
       "date": "2026-08-13",
@@ -135,15 +121,37 @@ window.READING_CLUB = {
       "discussionIssue": 9,
       "slidesLabel": "View presentation ↗",
       "slidesDownload": false
+    },
+    {
+      "date": "2026-12-17",
+      "title": "Skills in Practice: Applications and Examples",
+      "speaker": "Shuai Wang",
+      "time": "17 December 2026 17:00 Copenhagen time",
+      "location": "",
+      "summary": "",
+      "readingLabel": "Reading material",
+      "readingUrl": "",
+      "references": [],
+      "slides": "https://wangshuaiia.github.io/reading-club/slides/skills-in-practice/",
+      "pdf": "",
+      "discussionIssue": 10,
+      "slidesLabel": "View presentation ↗",
+      "slidesDownload": false
     }
   ],
   "discussionRepo": "Wangshuaiia/reading-club",
   "reminders": {
-    "enabled": true,
+    "enabled": false,
     "buttondownUsername": "ShuaiWang"
   },
   "analytics": {
     "enabled": true,
     "siteCode": "ai-frontier-reading-club"
+  },
+  "status": {
+    "paused": true,
+    "title": "Reading Club on Pause",
+    "message": "The 17 December 2026 session was our last before a temporary pause.\nOur presenter, Shuai Wang, is moving to the Australian National University (ANU) as a Research Fellow. Due to the time difference, future sessions are paused until further notice.\nWe will announce when sessions resume. Thank you for reading with us!",
+    "lastSlides": "https://wangshuaiia.github.io/reading-club/slides/skills-in-practice/"
   }
 };

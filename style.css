@@ -151,3 +151,6 @@ button.button:disabled { opacity: .65; cursor: wait; }
 .calendar-title { margin: 24px 0 12px; font-size: 17px; }
 .calendar-actions { gap: 8px; }
 .calendar-actions .button { font-size: 12px; white-space: normal; }
+
+.club-paused .meeting-info, .club-paused #reminder-form { display: none; }
+.club-paused .join-grid { grid-template-columns: 1fr; }

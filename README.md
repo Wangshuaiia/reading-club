@@ -165,3 +165,10 @@ Before publishing a new or rescheduled session, update `next.durationMinutes` (c
 
 
 For a browser-based presentation, set the session `slides` URL, `slidesLabel` to `View presentation ↗`, and `slidesDownload` to `false`. File-based slides retain the download behavior. The 3 December session uses the published `slides/llms-get-lost` web presentation.
+
+
+## Temporary pause after 17 December 2026
+
+The last session is archived with its web presentation. `status.paused` is `true`, `next` is `null`, and `reminders.enabled` is `false`. The homepage announces the pause while Shuai Wang moves to ANU as a Research Fellow. Live meeting links, new event calendar links, and subscription entry are hidden; archived slides and discussions remain available. No resume date is scheduled.
+
+To resume: set `status.paused` to `false`, add the new session to `next`, update the HTML fallback date and cache versions, generate and commit the new calendar file, then enable reminders. Keep the existing Buttondown username and secret. Check the workflow and website before announcing a date.

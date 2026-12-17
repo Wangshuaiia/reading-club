@@ -53,7 +53,11 @@
   document.querySelectorAll("[data-club-name]").forEach((el) => { el.textContent = club.name || "Reading Club"; });
   $("club-description").textContent = club.description || "Read and discuss together every two weeks.";
   $("demo-note").hidden = !club.demo;
-  if (club.next) {
+  const paused = club.status?.paused === true;
+  document.body.classList.toggle("club-paused", paused);
+  if (club.next && !paused) {
+    const cadence = $("club-cadence");
+    if (cadence) cadence.textContent = "Every other Thursday";
     const next = club.next;
     document.querySelectorAll("[data-next-time]").forEach((el) => { el.textContent = next.time || dateLabel(next.date); });
     const date = parseDate(next.date);
@@ -89,6 +93,42 @@
       references.append(make("h4", "", "Further reading"), list);
       references.hidden = false;
     }
+  } else if (paused) {
+    $("next-title").textContent = club.status.title || "Reading Club on Pause";
+    $("next-summary").textContent = club.status.message || "Sessions are temporarily paused. A return date will be announced.";
+    $("next-heading").textContent = "Club update";
+    $("next-date").textContent = "Return date to be announced";
+    $("next-weekday").hidden = true;
+    $("next-meta").hidden = true;
+    $("schedule-note").hidden = true;
+    $("next-references").hidden = true;
+    document.querySelectorAll("[data-next-time]").forEach(el => { el.textContent = "Return date to be announced"; });
+    const eyebrow = $("next").querySelector(".eyebrow");
+    if (eyebrow) eyebrow.textContent = "CLUB UPDATE";
+    const cadence = $("club-cadence");
+    if (cadence) cadence.textContent = "Sessions temporarily paused";
+    const introLink = document.querySelector(".intro .text-link");
+    if (introLink) introLink.textContent = "Read the club update ↗";
+    const navLink = document.querySelector('nav a[href="#next"]');
+    if (navLink) navLink.textContent = "Club update";
+    $("join-heading").textContent = "Stay in touch";
+    const joinEyebrow = $("join").querySelector(".eyebrow");
+    if (joinEyebrow) joinEyebrow.textContent = "THANK YOU FOR READING WITH US";
+    $("next-links").replaceChildren();
+    const lastSlides = safeUrl(club.status.lastSlides);
+    if (lastSlides) {
+      const link = make("a", "button", "View the final presentation ↗");
+      link.href = lastSlides.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      $("next-links").append(link);
+    }
+    const archiveLink = make("a", "button", "Browse past sessions");
+    archiveLink.href = "#archive";
+    $("next-links").append(archiveLink);
+    const description = document.querySelector(".reminder-description");
+    if (description) description.textContent = "Email invitations are paused along with the reading club.";
+    $("reminder-privacy").textContent = "Existing subscribers can unsubscribe using the link in any previous email. Email subscriptions are managed by Buttondown.";
   } else {
     $("next-title").textContent = "Next session coming soon";
   }

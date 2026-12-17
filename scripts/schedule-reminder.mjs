@@ -24,7 +24,7 @@ export function parseConfig(source) {
 }
 
 export function makePlan(club, html, now = new Date()) {
-  const enabled = club.reminders?.enabled === true;
+  const enabled = club.reminders?.enabled === true && club.status?.paused !== true;
   const username = club.reminders?.buttondownUsername || '';
   if (enabled && !usernameOK(username)) throw new Error('A valid Buttondown username is required before enabling reminders.');
   if (!club.next) return {enabled, username, sessionId: null, payload: null, ready: false};

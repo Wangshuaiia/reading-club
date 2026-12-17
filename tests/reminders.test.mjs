@@ -141,9 +141,9 @@ test('provider errors are sanitized and mutations have idempotency keys', async 
 });
 test('subscription stays disabled before setup and uses a native provider POST after setup', async () => {
   const source=await readFile(new URL('../subscription.js',import.meta.url),'utf8');
-  function render(settings) {
+  function render(settings,status) {
     const elements=new Map(['reminder-form','reminder-fields','reminder-badge','reminder-status'].map(id=>[id,{disabled:true,hidden:false,addEventListener(type,listener){this[type]=listener}}]));
-    vm.runInNewContext(source,{window:{READING_CLUB:{reminders:settings}},document:{getElementById:id=>elements.get(id)}});
+    vm.runInNewContext(source,{window:{READING_CLUB:{reminders:settings,status}},document:{getElementById:id=>elements.get(id)}});
     return elements;
   }
   const off=render({enabled:false,buttondownUsername:''});
@@ -154,6 +154,11 @@ test('subscription stays disabled before setup and uses a native provider POST a
   assert.equal(on.get('reminder-fields').disabled,false);
   assert.equal(on.get('reminder-form').action,'https://buttondown.com/api/emails/embed-subscribe/ai-frontier-reading-club');
   assert.equal(on.get('reminder-badge').hidden,true);
+  const paused=render({enabled:true,buttondownUsername:'ai-frontier-reading-club'},{paused:true});
+  assert.equal(paused.get('reminder-form').hidden,true);
+  assert.equal(paused.get('reminder-fields').disabled,true);
+  assert.equal(paused.get('reminder-form').action,undefined);
+
 });
 
 
@@ -203,4 +208,16 @@ test('ICS is a single UTC event with a 30-minute alarm, escaped text and UTF-8-s
   assert.ok(unfolded.includes('\\nEND:VEVENT'));
   for (const line of ics.split('\r\n')) assert.ok(Buffer.byteLength(line)<=75);
   assert.equal(ics.replace(/\r\n/g,'').includes('\n'),false);
+});
+
+
+test('club pause overrides an enabled reminder config and withdraws pending sends',async()=>{
+  const c=club();c.status={paused:true};
+  const p=fakeProvider([owned('one','discussion-7')]);
+  const plan=makePlan(c,html,now);
+  assert.equal(plan.enabled,false);
+  const result=await syncReminder(plan,p.request,now);
+  assert.equal(result.state,'disabled');
+  assert.equal(p.emails[0].status,'draft');
+  assert.equal(p.calls.some(call=>call.method==='POST'),false);
 });

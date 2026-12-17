@@ -1,6 +1,6 @@
 # Activate email reminders
 
-Status: subscriptions are configured for [AI Frontier Reading Club](https://buttondown.com/ShuaiWang), with `reminders.enabled` set to `true`. The owner has saved `BUTTONDOWN_API_KEY` in GitHub Actions secrets. Check the activation commit's workflow result and complete the inbox confirmation check below before announcing the feature.
+Status: the club is temporarily paused after 17 December 2026. `next` is `null` and `reminders.enabled` is `false`; the Buttondown username and repository secret are retained so the workflow can withdraw any outstanding future schedules. The subscription form is hidden while paused. Existing subscribers are preserved and can unsubscribe using a previous email. No resumption date or email is scheduled.
 
 ## One-time account setup
 

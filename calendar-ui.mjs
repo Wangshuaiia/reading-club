@@ -3,7 +3,7 @@ import {calendarEvent,calendarLinks} from './calendar.mjs';
 function init() {
   const area=document.getElementById('session-calendar');
   const next=window.READING_CLUB?.next;
-  if (!area || !next) return;
+  if (!area || !next || window.READING_CLUB?.status?.paused === true) return;
   try {
     const zoom=document.querySelector('.meeting-info a[href^="https://dtudk.zoom.us/j/"]')?.href;
     const event=calendarEvent(next,zoom);

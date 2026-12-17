@@ -3,6 +3,14 @@
   "use strict";
   const form = document.getElementById("reminder-form");
   if (!form) return;
+  if (window.READING_CLUB?.status?.paused === true) {
+    form.hidden = true;
+    document.getElementById("reminder-fields").disabled = true;
+    document.getElementById("reminder-badge").textContent = "Paused";
+    document.getElementById("reminder-status").textContent = "No new invitations will be sent until sessions resume.";
+    form.addEventListener("submit", event => event.preventDefault());
+    return;
+  }
   const settings = window.READING_CLUB?.reminders;
   const ready = settings?.enabled === true && /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$/.test(settings.buttondownUsername || "");
   if (!ready) {
